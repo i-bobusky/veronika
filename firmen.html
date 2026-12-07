@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Familienanlässe &amp; Kinderprogramm für Firmen — Atelier Glanz</title>
+  <meta name="description" content="Kinderprogramm, Themenwelten und Familienfeste für Firmen in Zug, Luzern, Zürich und Schwyz. Atelier Glanz plant, dekoriert und führt durch." />
+
+  <meta property="og:title" content="Familienanlässe für Firmen — Atelier Glanz" />
+  <meta property="og:description" content="Kinderprogramm, Themenwelten und Familienfeste für Firmen in Zug, Luzern, Zürich und Schwyz. Atelier Glanz plant, dekoriert und führt durch." />
+  <meta property="og:image" content="https://atelier-glanz.ch/images/ostern.JPG" />
+  <meta property="og:url" content="https://atelier-glanz.ch/firmen.html" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/newsletter.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal:#1c1c28; --charcoal-md:#2a2a3a; --charcoal-lt:#3d3d52;
+      --gold:#c9a96e; --gold-deep:#a98a4a; --gold-lt:#dfc08e;
+      --forest:#1f3d2e; --forest-md:#2e5641; --forest-lt:#d6e3da;
+      --cream:#faf8f4; --cream-deep:#f3efe6;
+      --warm-grey:#b8b4ac; --text-main:#2d2b28; --text-muted:#7a7670;
+      --sage:#8a9e8c; --white:#ffffff; --line:#e6e1d6;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: var(--text-main);
+      background: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.2; }
+
+    .section-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 1.5rem;
+    }
+
+    /* ─── Nav (matches kindergeburtstag.html) ─────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5vw;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+      background: rgba(250, 248, 244, 0.85);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    nav.scrolled {
+      background: rgba(28, 28, 40, 0.97);
+      box-shadow: 0 1px 0 rgba(201, 169, 110, 0.2);
+      border-bottom-color: transparent;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: var(--charcoal);
+      letter-spacing: 0.04em; font-weight: 500;
+    }
+    .nav-logo em { font-style: italic; color: var(--gold-deep); margin-left: 0.15em; }
+    nav.scrolled .nav-logo { color: var(--white); }
+    nav.scrolled .nav-logo em { color: var(--gold); }
+    .nav-toggle {
+      display: none; background: transparent;
+      border: 1px solid rgba(28,28,40,0.25); border-radius: 3px;
+      width: 38px; height: 38px; padding: 0; cursor: pointer;
+      flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    nav.scrolled .nav-toggle { border-color: rgba(255,255,255,0.3); }
+    .nav-toggle span { width: 18px; height: 1.5px; background: var(--charcoal); transition: transform 0.3s, opacity 0.3s, background 0.3s; }
+    nav.scrolled .nav-toggle span { background: var(--white); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--charcoal); transition: color 0.25s; font-weight: 500;
+      white-space: nowrap;
+    }
+    nav.scrolled .nav-links a { color: rgba(255,255,255,0.9); }
+    @media (min-width: 901px) and (max-width: 1280px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.66rem; letter-spacing: 0.1em; }
+      .nav-logo { font-size: 1.2rem; }
+    }
+
+    /* ── Dropdown (Angebote) ── */
+    .nav-has-dropdown { position: relative; }
+    .nav-dropdown-toggle {
+      background: transparent; border: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--charcoal); font-weight: 500; padding: 0;
+      white-space: nowrap; transition: color 0.25s;
+    }
+    nav.scrolled .nav-dropdown-toggle { color: rgba(255,255,255,0.9); }
+    .nav-dropdown-toggle:hover { color: var(--gold); }
+    .nav-caret { transition: transform 0.25s; opacity: 0.7; }
+    .nav-dropdown-toggle[aria-expanded="true"] .nav-caret,
+    .nav-has-dropdown:hover .nav-caret { transform: rotate(180deg); }
+    .nav-dropdown {
+      position: absolute; top: calc(100% + 0.7rem); left: -0.6rem;
+      background: #1c1c28;
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 4px; box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+      padding: 0.4rem 0; min-width: 230px; list-style: none;
+      opacity: 0; visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+      z-index: 110;
+    }
+    .nav-has-dropdown:hover .nav-dropdown,
+    .nav-has-dropdown:focus-within .nav-dropdown,
+    .nav-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li { width: 100%; }
+    .nav-dropdown a {
+      display: block; padding: 0.7rem 1.2rem;
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-dropdown a:hover { background: rgba(201,169,110,0.12); color: var(--gold); }
+    @media (min-width: 901px) and (max-width: 1280px) {
+      .nav-dropdown-toggle { font-size: 0.66rem; letter-spacing: 0.1em; }
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-back-link { color: var(--gold) !important; letter-spacing: 0.12em !important; }
+    .lang-switcher {
+      display: inline-flex; gap: 0.25rem; align-items: center;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid rgba(28,28,40,0.18); border-radius: 100px;
+    }
+    nav.scrolled .lang-switcher { border-color: rgba(255,255,255,0.18); }
+    .lang-btn {
+      background: transparent; border: 0; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.66rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.3rem 0.55rem; border-radius: 100px;
+      color: var(--text-muted); transition: all 0.2s ease;
+    }
+    nav.scrolled .lang-btn { color: rgba(255,255,255,0.55); }
+    .lang-btn:hover { color: var(--charcoal); }
+    nav.scrolled .lang-btn:hover { color: var(--white); }
+    .lang-btn.active { background: var(--gold); color: var(--charcoal); }
+
+    /* ─── Hero ──────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 80vh;
+      padding: 11rem 8vw 5rem;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+    #hero::before {
+      content: ''; position: absolute;
+      top: -200px; right: -150px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31,61,46,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-deep); margin-bottom: 1.25rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.7rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 24px; height: 1px; background: var(--gold);
+    }
+    #hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      color: var(--forest);
+      margin-bottom: 0.4rem; font-weight: 400; letter-spacing: -0.01em;
+    }
+    #hero h1 em { font-style: italic; color: var(--gold-deep); }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: clamp(1.2rem, 2vw, 1.7rem);
+      color: var(--charcoal); margin-bottom: 1.75rem;
+    }
+    .hero-rule { width: 80px; height: 2px; background: linear-gradient(to right, var(--gold), transparent); margin: 0 0 2rem; border-radius: 100px; }
+    .hero-intro { font-size: 1.05rem; color: var(--text-main); max-width: 620px; line-height: 1.8; margin-bottom: 2.5rem; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .hero-illustration { position: relative; display: flex; justify-content: center; align-items: center; }
+    .hero-img-wrap {
+      position: relative; width: 100%; max-width: 480px;
+      aspect-ratio: 4/5; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(31,61,46,0.18);
+      background: linear-gradient(160deg, var(--forest) 0%, var(--forest-md) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-lt); padding: 2rem; text-align: center;
+    }
+    .hero-img-wrap svg { width: 110px; height: 110px; opacity: 0.85; margin-bottom: 1.25rem; }
+    .hero-img-wrap span {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.05rem; color: var(--gold-lt);
+    }
+
+    /* ─── Buttons ───────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.95rem 2.2rem;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s ease;
+      border-radius: 1px; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+    .btn-primary:hover { background: var(--gold-lt); border-color: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.25); }
+    .btn-secondary { background: transparent; color: var(--charcoal); border-color: rgba(28,28,40,0.35); }
+    .btn-secondary:hover { border-color: var(--charcoal); background: rgba(28,28,40,0.04); transform: translateY(-2px); }
+
+    /* ─── Sections base ────────────────────────────────────────────── */
+    section { padding: 6rem 8vw; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 4rem; }
+    .section-head h2 { font-size: clamp(2.4rem, 3.5vw, 3.5rem); margin-bottom: 0.75rem; }
+    .section-head h2 em { font-style: italic; color: var(--charcoal-lt); }
+    .section-head p { color: var(--text-muted); font-size: 1.02rem; }
+
+    /* ─── Use Cases (Wer profitiert) ──────────────────────────────── */
+    #wer { background: var(--white); }
+    .wer-grid {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      max-width: 1200px; margin: 0 auto;
+    }
+    .wer-card {
+      background: var(--cream); border: 1px solid var(--line);
+      border-radius: 4px; padding: 2rem 1.75rem;
+      transition: all 0.3s ease;
+    }
+    .wer-card:hover { transform: translateY(-3px); border-color: rgba(201,169,110,0.4); box-shadow: 0 12px 30px rgba(28,28,40,0.06); }
+    .wer-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%; background: rgba(201,169,110,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-deep); font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .wer-card h4 {
+      font-size: 1.3rem; color: var(--charcoal); margin-bottom: 0.5rem;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    }
+    .wer-card p { font-size: 0.94rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── Programm (Was wir anbieten) ─────────────────────────────── */
+    #programm { background: var(--cream); }
+    .programm-grid {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      max-width: 1200px; margin: 0 auto;
+    }
+    .programm-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 6px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .programm-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(28,28,40,0.08); border-color: rgba(201,169,110,0.4); }
+    .programm-card-head {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-md) 100%);
+      padding: 1.75rem 1.5rem; color: var(--gold-lt);
+    }
+    .programm-card-tag {
+      font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;
+    }
+    .programm-card-head h3 {
+      font-size: 1.5rem; color: var(--white);
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    }
+    .programm-card-body { padding: 1.5rem 1.5rem 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    .programm-card-body p { font-size: 0.94rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; }
+    .programm-card ul { list-style: none; flex: 1; }
+    .programm-card li {
+      position: relative; padding-left: 1.25rem;
+      font-size: 0.9rem; color: var(--text-main); line-height: 1.55;
+      margin-bottom: 0.5rem;
+    }
+    .programm-card li::before { content: '✓'; position: absolute; left: 0; color: var(--sage); font-weight: 600; }
+
+    /* ─── Why us ─────────────────────────────────────────────────── */
+    #warum { background: var(--forest); color: var(--cream); }
+    #warum .section-label { color: var(--gold-lt); }
+    #warum h2 { color: var(--cream); }
+    #warum h2 em { color: var(--gold-lt); }
+    #warum .section-head p { color: var(--forest-lt); }
+    .warum-grid {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      max-width: 1100px; margin: 0 auto;
+    }
+    .warum-item { text-align: center; padding: 1.4rem 1rem; }
+    .warum-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(201,169,110,0.15); color: var(--gold-lt);
+      margin-bottom: 1rem;
+    }
+    .warum-icon svg { width: 22px; height: 22px; }
+    .warum-item h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .warum-item p { color: var(--forest-lt); font-size: 0.95rem; line-height: 1.6; }
+
+    /* ─── Contact callout ─────────────────────────────────────────── */
+    #anfrage {
+      background: var(--white);
+      padding: 5rem 8vw;
+    }
+    .anfrage-box {
+      max-width: 760px; margin: 0 auto;
+      background: var(--cream); border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3rem 2.5rem; text-align: center;
+      box-shadow: 0 18px 40px rgba(28,28,40,0.05);
+    }
+    .anfrage-box h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); margin-bottom: 0.5rem; }
+    .anfrage-box h2 em { font-style: italic; color: var(--gold-deep); }
+    .anfrage-box p { color: var(--text-muted); margin-bottom: 1.75rem; font-size: 1.02rem; line-height: 1.7; }
+    .anfrage-contacts {
+      display: flex; gap: 1.5rem; justify-content: center;
+      flex-wrap: wrap; padding-top: 1.5rem;
+      border-top: 1px dashed var(--line);
+    }
+    .anfrage-contact {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.95rem; color: var(--text-main);
+    }
+    .anfrage-contact svg { width: 18px; height: 18px; color: var(--gold-deep); }
+    .anfrage-contact:hover { color: var(--gold-deep); }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal-md); padding: 5rem 8vw 3rem;
+      border-top: 1px solid rgba(201,169,110,0.25);
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; color: var(--white); margin-bottom: 0.3rem;
+    }
+    .footer-tagline {
+      font-size: 0.78rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+    .footer-contact-items { display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.9rem; color: rgba(255,255,255,0.6);
+      transition: color 0.25s;
+    }
+    .footer-contact-item:hover { color: var(--gold); }
+    .footer-contact-item .icon { width: 18px; height: 18px; opacity: 0.5; flex-shrink: 0; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 2rem; margin-top: 4rem;
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+    .footer-made { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+    /* ─── Mobile ───────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 5vw; }
+      nav.menu-open {
+        background: #1c1c28 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 1px 0 rgba(201,169,110,0.2);
+      }
+      nav.menu-open .nav-logo { color: #ffffff; }
+      nav.menu-open .nav-logo em { color: var(--gold); }
+      nav.menu-open .nav-toggle { border-color: rgba(255,255,255,0.3); }
+      nav.menu-open .nav-toggle span { background: #ffffff; }
+      .nav-toggle {
+        display: flex;
+        position: relative;
+        z-index: 210;
+      }
+      nav .nav-links {
+        position: fixed; top: 0; right: 0; bottom: 0;
+        width: min(82vw, 340px);
+        height: 100vh; height: 100dvh;
+        z-index: 200;
+        background: #1c1c28 !important;
+        flex-direction: column; gap: 0; padding: 5rem 2rem 2rem;
+        transform: translateX(100%); transition: transform 0.35s ease;
+        align-items: flex-start; list-style: none;
+        border-left: 1px solid rgba(201,169,110,0.25);
+        box-shadow: -16px 0 50px rgba(0,0,0,0.45);
+        overflow-y: auto;
+      }
+      nav .nav-links.open { transform: translateX(0) !important; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block; padding: 0.85rem 0;
+        font-size: 0.85rem; letter-spacing: 0.15em;
+        color: rgba(255,255,255,0.85) !important;
+        border-bottom: 1px solid rgba(255,255,255,0.06); width: 100%;
+      }
+      .lang-switcher {
+        margin-top: 1.5rem; align-self: stretch; justify-content: space-between;
+        border-color: rgba(255,255,255,0.18);
+      }
+      .lang-btn { color: rgba(255,255,255,0.55); font-size: 0.66rem; }
+
+      /* Mobile dropdown */
+      .nav-has-dropdown { width: 100%; }
+      .nav-dropdown-toggle {
+        width: 100%; justify-content: space-between;
+        color: rgba(255,255,255,0.85) !important;
+        padding: 0.85rem 0;
+        font-size: 0.85rem; letter-spacing: 0.15em;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .nav-dropdown {
+        position: static; background: rgba(255,255,255,0.04);
+        border: 0; border-radius: 0; box-shadow: none;
+        padding: 0; margin: 0; min-width: 0; width: 100%;
+        opacity: 1; visibility: visible; transform: none;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .nav-dropdown.open { max-height: 320px; }
+      .nav-dropdown a {
+        padding: 0.7rem 0 0.7rem 1.5rem;
+        font-size: 0.78rem;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+      }
+
+      #hero { grid-template-columns: 1fr; padding: 9rem 6vw 4rem; min-height: auto; gap: 2.5rem; }
+      .hero-illustration { order: -1; max-width: 340px; margin: 0 auto; }
+      .hero-img-wrap { aspect-ratio: 4/4; }
+      section { padding: 4.5rem 6vw; }
+      .anfrage-box { padding: 2rem 1.5rem; }
+    }
+
+    /* ─── Firmen ─── */
+    #pakete { background: var(--cream); } #programm { background: var(--cream); }
+    .pr-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2.5rem 3rem; }
+    .pr-item { border-top: 1px solid var(--gold); padding-top: 1.25rem; }
+    .pr-item h4 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.4rem; }
+    #firmen-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; text-align: left; margin-bottom: 2rem; }
+    #firmen-form[hidden] { display: none; }
+    .ff-w { grid-column: 1 / -1; }
+    .ff label { display: block; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-main); }
+    .ff input, .ff select, .ff textarea { width: 100%; font: inherit; padding: 0.75rem 0.9rem; border: 1px solid #cfc8b9; border-radius: 3px; background: var(--white); color: var(--text-main); }
+    .ff input:focus, .ff select:focus, .ff textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    #firmen-form button { font-family: inherit; }
+    .anfrage-box p.ff-err { color: #9b2c2c; margin: 0; }
+    .anfrage-box p.ff-ok { color: var(--forest); font-size: 1.15rem; }
+    @media (max-width: 560px) { #firmen-form { grid-template-columns: 1fr; } }
+
+    /* ─── Kundenstimmen ─── */
+    .rv-head { font-size: 2rem; margin: 4rem 0 1.5rem; }
+    .rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .rv { background: var(--cream); border: 1px solid #e6e1d6; padding: 2rem 1.75rem; display: flex; flex-direction: column; }
+    .rv-stars { color: #a98a4a; letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+    .rv blockquote { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.3rem; line-height: 1.4; color: var(--charcoal); margin-bottom: 1.5rem; }
+    .rv blockquote::before { content: '«'; } .rv blockquote::after { content: '»'; }
+    .rv figcaption { margin-top: auto; font-size: 0.85rem; color: #6a665f; line-height: 1.5; }
+    .rv figcaption strong { display: block; font-weight: 500; color: var(--charcoal); }
+    @media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr; } }
+
+    /* ─── Fotogalerie ─── */
+    .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .ph > div { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; }
+    .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transition: transform 0.6s ease; }
+    .ph:hover img { transform: scale(1.03); }
+    .ph figcaption { padding-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: #6a665f; }
+    .ph figcaption strong { display: block; font-weight: 500; color: var(--charcoal); }
+    @media (max-width: 900px) { .ph-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0.9rem; } .ph:last-child:nth-child(odd) { grid-column: 1 / -1; } .ph:last-child:nth-child(odd) > div { aspect-ratio: 4 / 3; } }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────────────────────────── -->
+  <nav id="nav">
+    <a class="nav-logo" href="index.html">Atelier <em>Glanz</em></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" type="button">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="firmen.html" data-i18n="nav.firms">Für Firmen</a></li>
+      <li class="nav-has-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <span data-i18n="nav.families">Für Familien</span>
+          <svg class="nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li><a href="kindergeburtstag.html" data-i18n="nav.kg">Kindergeburtstag</a></li>
+          <li><a href="kinderprogramm.html" data-i18n="nav.kinderprogramm">Kinderprogramm</a></li>
+          <li><a href="vorlagen.html" data-i18n="nav.vorlagen">Vorlagen</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#referenzen" data-i18n="nav.refs">Referenzen</a></li>
+      <li><a href="index.html#ueber-mich" data-i18n="nav.about">Über mich</a></li>
+      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+      <li><a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+      <li>
+        <div class="lang-switcher" role="group" aria-label="Choose language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow" data-i18n="fi.eyebrow">Für Firmen · Zug · Luzern · Zürich · Schwyz</p>
+      <h1 data-i18n-html="fi.h1.html">Der Anlass, zu dem<br /><em>die ganze Familie kommt.</em></h1>
+      <p class="hero-sub" data-i18n="fi.sub">Kinderprogramm und Familienfeste für Ihre Kundschaft und Ihr Team.</p>
+      <div class="hero-rule"></div>
+      <p class="hero-intro" data-i18n="fi.intro">Sind die Kinder glücklich, bleiben die Eltern länger. Wir gestalten das Programm, bringen Material und Dekoration mit und betreuen die Stationen vor Ort. Sie haben Zeit für Ihre Gäste.</p>
+      <div class="hero-cta-row"><a class="btn btn-primary" data-i18n="fi.cta1" href="#anfrage">Offerte anfragen</a><a class="btn btn-secondary" data-i18n="fi.cta2" href="#pakete">Pakete ansehen</a></div>
+    </div>
+    <div class="hero-illustration"><div class="hero-img-wrap" style="padding:0"><img src="images/tierwelt-willkommen.jpg" alt="Willkommenstafel am Tierwelt-Erlebnis" style="width:100%;height:100%;object-fit:cover" /></div></div>
+  </section>
+
+  <!-- ─── Pakete ─── -->
+  <section id="pakete">
+    <div class="section-head"><span class="section-label" data-i18n="fi.pk.label">Drei Pakete</span><h2 data-i18n-html="fi.pk.h.html">So viel Fest,<br /><em>wie Sie brauchen</em></h2><p data-i18n="fi.pk.p">Alle Pakete passen wir an Gästezahl, Ort und Thema an. Den Preis erhalten Sie in Ihrer persönlichen Offerte.</p></div>
+    <div class="programm-grid">
+      <div class="programm-card">
+        <div class="programm-card-head"><p class="programm-card-tag" data-i18n="fi.p1.t">Ihr Anlass steht schon</p><h3>Kinderwelt</h3></div>
+        <div class="programm-card-body"><p data-i18n="fi.p1.p">Wir ergänzen ihn mit einer betreuten Kinderecke.</p><ul><li data-i18n="fi.p1.1">Spielstation und Bastelstation</li><li data-i18n="fi.p1.2">Dekoration der Kinderecke</li><li data-i18n="fi.p1.3">Material, Aufbau und Abbau</li></ul></div>
+      </div>
+      <div class="programm-card">
+        <div class="programm-card-head"><p class="programm-card-tag" data-i18n="fi.p2.t">Sie möchten auffallen</p><h3>Erlebniswelt</h3></div>
+        <div class="programm-card-body"><p data-i18n="fi.p2.p">Eine Themenwelt mit Geschichte, passend zu Ihrer Marke.</p><ul><li data-i18n="fi.p2.1">Alles aus Kinderwelt</li><li data-i18n="fi.p2.2">Mehrere Stationen mit Abenteuer-Pass</li><li data-i18n="fi.p2.3">Fotoecke in Ihren Firmenfarben</li><li data-i18n="fi.p2.4">Kleine Belohnung für jedes Kind</li></ul></div>
+      </div>
+      <div class="programm-card">
+        <div class="programm-card-head"><p class="programm-card-tag" data-i18n="fi.p3.t">Sie möchten alles abgeben</p><h3>Familienfest komplett</h3></div>
+        <div class="programm-card-body"><p data-i18n="fi.p3.p">Wir planen und organisieren Ihr Familienfest von A bis Z.</p><ul><li data-i18n="fi.p3.1">Alles aus Erlebniswelt</li><li data-i18n="fi.p3.2">Konzept und Ablaufplan</li><li data-i18n="fi.p3.3">Dekoration des ganzen Anlasses</li><li data-i18n="fi.p3.4">Koordination lokaler Partner</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bilder" style="background:var(--cream);padding-top:0">
+    <div class="ph-grid">
+      <figure class="ph"><div><img src="images/tierwelt-entdecken.jpg" alt="Kind entdeckt farbigen Sand in einer Sensorikwanne" loading="lazy" /></div><figcaption><strong data-i18n="ph.tierwelt-entdecken">Sensorikstation</strong><span data-i18n="ph.s.Tier">Tierwelt 2026</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/tierwelt-parcours.jpg" alt="Bunter Balancier-Parcours auf der Festwiese" loading="lazy" /></div><figcaption><strong data-i18n="ph.tierwelt-parcours">Balancier-Parcours</strong><span data-i18n="ph.s.Tier">Tierwelt 2026</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/ostern-hase.jpg" alt="Veronika als Hase vor einer Kindergruppe" loading="lazy" /></div><figcaption><strong data-i18n="ph.ostern-hase">Geschichte mit dem Osterhasen</strong><span data-i18n="ph.s.Oste">Ostern 2025</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ─── Anlässe ─── -->
+  <section id="wer">
+    <div class="section-head"><span class="section-label" data-i18n="fi.oc.label">Anlässe</span><h2 data-i18n-html="fi.oc.h.html">Wann sich ein Kinderprogramm<br /><em>lohnt</em></h2></div>
+    <div class="wer-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div class="wer-card"><h4 data-i18n="fi.o1h">Frühlings- &amp; Sommerfest</h4><p data-i18n="fi.o1p">Laden Sie Ihre Kundschaft mit der ganzen Familie ein.</p></div>
+      <div class="wer-card"><h4 data-i18n="fi.o2h">Family Day</h4><p data-i18n="fi.o2p">Ein Dankeschön an Mitarbeitende, an dem auch die Kinder Freude haben.</p></div>
+      <div class="wer-card"><h4 data-i18n="fi.o3h">Firmenjubiläum</h4><p data-i18n="fi.o3p">Der Geburtstag Ihrer Firma, gefeiert mit allen Generationen.</p></div>
+      <div class="wer-card"><h4 data-i18n="fi.o4h">Tag der offenen Tür &amp; Ausstellung</h4><p data-i18n="fi.o4p">Die Eltern schauen sich in Ruhe um, die Kinder sind beschäftigt.</p></div>
+      <div class="wer-card"><h4 data-i18n="fi.o5h">Ostern, Halloween &amp; Samichlaus</h4><p data-i18n="fi.o5p">Saisonale Erlebnisse für Einkaufszentren und Geschäfte.</p></div>
+      <div class="wer-card"><h4 data-i18n="fi.o6h">Mitglieder- &amp; Kundenanlass</h4><p data-i18n="fi.o6p">Kinderprogramm während des offiziellen Teils.</p></div>
+    </div>
+  </section>
+
+  <!-- ─── Programm ─── -->
+  <section id="programm">
+    <div class="section-head"><span class="section-label" data-i18n="pr.label">Unser Programm</span><h2 data-i18n-html="pr.h.html">Was wir für Kinder<br /><em>mitbringen</em></h2><p data-i18n="pr.p">Einzeln buchbar oder frei kombinierbar – drinnen und draussen.</p></div>
+    <div class="pr-grid">
+      <div class="pr-item"><h4 data-i18n="pr.1h">Themen-Erlebniswelt</h4><p data-i18n="pr.1p">Tierwelt, Piraten, Weltall oder Prinzessinnen: eine Geschichte mit Stationen und Dekoration.</p></div>
+      <div class="pr-item"><h4 data-i18n="pr.2h">Kinderschminken &amp; Glitzer-Tattoos</h4><p data-i18n="pr.2p">Tiere, Helden und Fantasiefiguren – jedes Kind sucht sich sein Motiv aus.</p></div>
+      <div class="pr-item"><h4 data-i18n="pr.3h">Kreativ- &amp; Bastelstation</h4><p data-i18n="pr.3p">Passend zum Anlass – und jedes Kind nimmt sein Werk mit nach Hause.</p></div>
+      <div class="pr-item"><h4 data-i18n="pr.4h">Schatzsuche &amp; Outdoor-Spiele</h4><p data-i18n="pr.4p">Karten, Hinweise und eine kleine Belohnung am Ziel.</p></div>
+      <div class="pr-item"><h4 data-i18n="pr.5h">Spiel- &amp; Sensorikecke</h4><p data-i18n="pr.5p">Ein ruhiger, liebevoll gestalteter Ort auch für die Kleinsten.</p></div>
+      <div class="pr-item"><h4 data-i18n="pr.6h">Dekoration</h4><p data-i18n="pr.6p">Vom Geburtstagstisch bis zur Fotoecke in Ihren Firmenfarben.</p></div>
+    </div>
+  </section>
+
+  <!-- ─── Referenz ─── -->
+  <section id="warum">
+    <div class="section-head" style="margin-bottom:2.5rem"><span class="section-label" data-i18n="rf.tw.sub">40 Familien, über 100 Teilnehmende</span><h2 data-i18n="rf.tw.h">Tierwelt-Erlebnis Hünenberg 2026</h2><p data-i18n="rf.tw.p">Eine Erlebniswelt mit Geschichte, Spielstationen und dem König der Tiere – mit den lokalen Partnern Landi Sins und Café Maihölzli.</p></div>
+    <div class="rv-grid">
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.2">Die Kinder hatten riesigen Spass, und die Organisation war von Anfang bis Ende hervorragend. Das Preis-Leistungs-Verhältnis ist wirklich top.</blockquote><figcaption><strong>Ivana Milosevic</strong><span data-i18n="rv.sg">Google-Bewertung</span></figcaption></figure>
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.4">Wir haben bereits mehrere Veranstaltungen von Veronika besucht und sind jedes Mal begeistert nach Hause gegangen. Alles war perfekt organisiert, durchdacht und auf die Kinder abgestimmt.</blockquote><figcaption><strong>Marketa Vlasata</strong><span data-i18n="rv.s4">Google-Bewertung, aus dem Tschechischen übersetzt</span></figcaption></figure>
+<figure class="rv"><blockquote data-i18n="rv.6">Die Spiele waren dem Alter der Kinder angepasst, egal ob 2 Jahre oder 5 Jahre. Super Sache, hoffe du machst es wieder einmal!</blockquote><figcaption><strong>Ramona</strong><span data-i18n="rv.sr">Tierwelt-Erlebnis</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ─── Offerte ─── -->
+  <section id="anfrage">
+    <div class="anfrage-box">
+      <span class="section-label" data-i18n="fi.fm.label">Offerte</span>
+      <h2 data-i18n-html="fi.fm.h.html">Erzählen Sie uns<br /><em>von Ihrem Anlass</em></h2>
+      <p data-i18n="fi.fm.p">Ein paar Stichworte genügen. Die Offerte ist kostenlos und unverbindlich.</p>
+      <form id="firmen-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c96da7b4-269f-4fea-979a-68f6e0f2f244" />
+        <input type="hidden" name="subject" value="Neue Firmen-Anfrage — Atelier Glanz" />
+        <input type="hidden" name="from_name" value="Atelier Glanz · Firmen-Anfrage" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="ff"><label for="c-co"><span data-i18n="fi.fm.co">Firma</span> *</label><input id="c-co" type="text" name="company" required /></div><div class="ff"><label for="c-na"><span data-i18n="fi.fm.na">Ihr Name</span> *</label><input id="c-na" type="text" name="name" required /></div>
+        <div class="ff"><label for="c-em"><span data-i18n="fi.fm.em">E-Mail</span> *</label><input id="c-em" type="email" name="email" required /></div><div class="ff"><label for="c-te"><span data-i18n="fi.fm.te">Telefon (optional)</span></label><input id="c-te" type="tel" name="phone" /></div>
+        <div class="ff"><label for="c-da"><span data-i18n="fi.fm.da">Wann? (ungefähr)</span></label><input id="c-da" type="text" name="event_date" /></div><div class="ff"><label for="c-ki"><span data-i18n="fi.fm.ki">Anzahl Kinder (ungefähr)</span></label><input id="c-ki" type="text" name="num_kids" /></div>
+        <div class="ff ff-w"><label for="c-pk"><span data-i18n="fi.fm.pk">Paket</span></label><select id="c-pk" name="package"><option value="Noch offen" data-i18n="fi.fm.un">Noch offen</option><option>Kinderwelt</option><option>Erlebniswelt</option><option>Familienfest komplett</option></select></div>
+        <div class="ff ff-w"><label for="c-ms"><span data-i18n="fi.fm.ms">Was planen Sie?</span></label><textarea id="c-ms" name="message" rows="4"></textarea></div>
+        <div class="ff-w"><button class="btn btn-primary" data-i18n="fi.fm.bt" type="submit">Offerte anfragen</button></div>
+        <p class="ff-w ff-err" data-i18n="fi.fm.er" role="alert" hidden>Das hat leider nicht geklappt. Bitte schreiben Sie uns an events@atelier-glanz.ch.</p>
+      </form>
+      <p class="ff-ok" data-i18n="fi.fm.ok" role="status" hidden>Danke für Ihre Anfrage! Wir melden uns persönlich bei Ihnen.</p>
+      <div class="anfrage-contacts"><a class="anfrage-contact" href="mailto:events@atelier-glanz.ch">events@atelier-glanz.ch</a><a class="anfrage-contact" href="tel:+41786858627">078 685 86 27</a></div>
+    </div>
+  </section>
+
+  <!-- ─── Newsletter ───────────────────────────────────────────── -->
+  <section id="newsletter">
+    <div class="nl-inner">
+      <div class="nl-text">
+        <span class="section-label" data-i18n="nl.label">Newsletter</span>
+        <h2 data-i18n-html="nl.h2.html">Bleiben Sie<br /><em>auf dem Laufenden</em></h2>
+        <p data-i18n="nl.p">Themen-Ideen, kostenlose Spielanleitungen und Geburtstags-Inspiration — etwa einmal im Monat in Ihrem Posteingang. Kein Spam, jederzeit abbestellbar.</p>
+      </div>
+      <form class="nl-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="c96da7b4-269f-4fea-979a-68f6e0f2f244" />
+        <input type="hidden" name="subject" value="Newsletter-Anmeldung — Atelier Glanz" />
+        <input type="hidden" name="from_name" value="Atelier Glanz Newsletter" />
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+        <div class="nl-input-row">
+          <input type="text" name="firstname" placeholder="Ihr Vorname (optional)" data-i18n-attr="placeholder:nl.firstname.placeholder" autocomplete="given-name" />
+          <input type="email" name="email" placeholder="ihre@email.ch" data-i18n-attr="placeholder:nl.placeholder" required autocomplete="email" />
+          <button type="submit" data-i18n="nl.button">Abonnieren</button>
+        </div>
+        <p class="nl-privacy" data-i18n="nl.privacy">Mit der Anmeldung stimmen Sie zu, dass wir Ihre E-Mail für unseren Newsletter verwenden. Abmelden ist jederzeit per Klick möglich.</p>
+      </form>
+      <div class="nl-success" hidden role="status" aria-live="polite" data-i18n="nl.success">Danke! Wir melden uns bald.</div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ───────────────────────────────────────────────── -->
+  <footer>
+    <div>
+      <p class="footer-name">Atelier <em style="color:var(--gold);font-style:italic;">Glanz</em></p>
+      <p class="footer-tagline" data-i18n="footer.tagline">Veronika Bobuska · Zug · Luzern · Zürich</p>
+      <div class="footer-contact-items">
+        <a class="footer-contact-item" href="mailto:events@atelier-glanz.ch">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          events@atelier-glanz.ch
+        </a>
+        <a class="footer-contact-item" href="https://atelier-glanz.ch" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          atelier-glanz.ch
+        </a>
+        <a class="footer-contact-item" href="tel:+41786858627">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.15 9.81a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 2.11 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L6.91 10.9a16 16 0 0 0 6 6l1.27-.89a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          078 685 86 27
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Atelier Glanz · Veronika Bobuska · Hünenberg, Schweiz</p>
+      <p class="footer-made" data-i18n="footer.made">Eventorganisation mit Herz und Präzision</p>
+    </div>
+  </footer>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/newsletter.js" defer></script>
+  <script>
+    // Offertformular
+    const ff = document.getElementById('firmen-form');
+    ff.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (ff.botcheck.checked) return;
+      const b = ff.querySelector('button'), err = ff.querySelector('.ff-err');
+      b.disabled = true; err.hidden = true;
+      try {
+        const r = await fetch(ff.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(ff) });
+        const d = await r.json();
+        if (!r.ok || !d.success) throw new Error('send failed');
+        ff.hidden = true;
+        document.querySelector('.ff-ok').hidden = false;
+      } catch (_) { err.hidden = false; }
+      b.disabled = false;
+    });
+    // sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+    // hamburger
+    const t = document.querySelector('.nav-toggle');
+    const l = document.querySelector('.nav-links');
+    if (t && l) {
+      t.addEventListener('click', () => {
+        const open = l.classList.toggle('open');
+        nav.classList.toggle('menu-open', open);
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        l.classList.remove('open');
+        nav.classList.remove('menu-open');
+        t.setAttribute('aria-expanded', 'false');
+      }));
+    }
+    // Services dropdown
+    document.querySelectorAll('.nav-dropdown-toggle').forEach(btn => {
+      const menu = btn.nextElementSibling;
+      if (!menu || !menu.classList.contains('nav-dropdown')) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const opened = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('.nav-dropdown.open').forEach(menu => {
+        if (!menu.parentElement.contains(e.target)) {
+          menu.classList.remove('open');
+          const b = menu.previousElementSibling;
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

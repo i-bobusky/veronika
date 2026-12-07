@@ -44,7 +44,7 @@
       'sorgen.q6': 'Wie viel ist während der Feier wirklich „erledigt"?',
       'sorgen.a6': 'Beim Diamond-Paket: alles. Aufbau, Begleitung, Spielstationen, Kuchenmoment, Goodie Bags und Basis-Aufräumen. Beim Gold-Paket sind wir vor Ort und führen die Spiele – einige Punkte (z.B. Catering, vollständiges Aufräumen) sind dabei optional. Welches Paket zu Ihnen passt, klären wir gemeinsam.',
       'sorgen.q7': 'Was passiert, wenn etwas nicht klappt?',
-      'sorgen.a7': 'Bei jeder Feier sind wir oder eine geprüfte Assistentin persönlich vor Ort. Bei kurzfristiger Erkrankung übernimmt eine erfahrene Vertretung – ohne Mehrkosten für Sie. Was zählt: Ihr Kind merkt nie etwas davon.',
+      'sorgen.a7': 'Bei jeder Feier sind wir oder eine Assistentin persönlich vor Ort. Bei kurzfristiger Erkrankung übernimmt eine erfahrene Vertretung – ohne Mehrkosten für Sie. Was zählt: Ihr Kind merkt nie etwas davon.',
       // Change 4 — Was Sie sich zurückholen
       'zurueck.label': 'Was Sie sich zurückholen',
       'zurueck.h2.html': 'Sie hosten nicht.<br /><em>Sie sind dabei.</em>',
@@ -101,7 +101,7 @@
       'sorgen.q6': 'How much is actually "handled" during the party?',
       'sorgen.a6': 'With the Diamond package: everything. Setup, hosting, activity stations, cake moment, goodie bags, and basic clean-up. With the Gold package we are on-site and run the games — some items (e.g. catering, full clean-up) are optional add-ons. We figure out together which package fits you.',
       'sorgen.q7': "What happens if something doesn't go to plan?",
-      'sorgen.a7': 'At every party we or one of our vetted assistants is personally on-site. In case of short-notice illness an experienced backup takes over — at no extra cost to you. What matters: your child will never notice.',
+      'sorgen.a7': 'At every party we or one of our assistants is personally on-site. In case of short-notice illness an experienced backup takes over — at no extra cost to you. What matters: your child will never notice.',
       'zurueck.label': 'What you reclaim',
       'zurueck.h2.html': "You don't host.<br /><em>You're a guest.</em>",
       'zurueck.p': "Atelier Glanz is not an hourly service. It is the time you give yourself back on one of the most important days of your child's life.",

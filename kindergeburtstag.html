@@ -9,7 +9,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Kindergeburtstag ohne Stress — Atelier Glanz" />
   <meta property="og:description" content="Liebevoll geplant. Kreativ begleitet. Einfach gefeiert." />
-  <meta property="og:image" content="https://atelier-glanz.ch/images/kg-hero.jpg.jpg" />
+  <meta property="og:image" content="https://atelier-glanz.ch/images/tierwelt-entdecken.jpg" />
   <meta property="og:url" content="https://atelier-glanz.ch/kindergeburtstag.html" />
   <meta property="og:type" content="website" />
 
@@ -1395,6 +1395,22 @@
       .hero-cta-row { flex-direction: column; align-items: stretch; }
       .btn { justify-content: center; text-align: center; }
     }
+    .pkg-option .pkg-price { white-space: nowrap; text-transform: none; }
+
+    /* ─── Themenwahl ─── */
+    .th-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .th-card { font: inherit; text-align: left; color: inherit; background: var(--white); border: 1px solid var(--line, #e6e1d6); border-radius: 6px; overflow: hidden; padding: 0; cursor: pointer; display: flex; flex-direction: column; position: relative; transition: transform .25s, box-shadow .25s; }
+    .th-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(28,28,40,.08); }
+    .th-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .th-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .th-body { padding: 1rem 1.25rem 1.25rem; display: block; line-height: 1.5; color: #6a665f; font-size: .94rem; }
+    .th-body strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--charcoal); line-height: 1.25; }
+    .th-card[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--gold); }
+    .th-card[aria-pressed="true"]::after { content: '✓'; position: absolute; top: .75rem; right: .75rem; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--charcoal); display: grid; place-items: center; font-weight: 600; }
+    .th-bar { max-width: 1100px; margin: 2rem auto 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .th-bar > div { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .th-bar .btn { font-family: inherit; } .th-bar .btn[hidden] { display: none; }
+    @media (max-width: 900px) { .th-grid { grid-template-columns: 1fr 1fr; gap: .9rem; } .th-body { padding: .75rem .9rem 1rem; font-size: .85rem; } .th-body strong { font-size: 1.2rem; } }
   </style>
 </head>
 <body>
@@ -1406,10 +1422,10 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links">
-      <li><a href="index.html#ueber-mich" data-i18n="nav.about">Über mich</a></li>
+      <li><a href="firmen.html" data-i18n="nav.firms">Für Firmen</a></li>
       <li class="nav-has-dropdown">
         <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          <span data-i18n="nav.services">Angebote</span>
+          <span data-i18n="nav.families">Für Familien</span>
           <svg class="nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-dropdown" role="menu">
@@ -1418,14 +1434,14 @@
           <li><a href="vorlagen.html" data-i18n="nav.vorlagen">Vorlagen</a></li>
         </ul>
       </li>
-      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       <li><a href="index.html#referenzen" data-i18n="nav.refs">Referenzen</a></li>
+      <li><a href="index.html#ueber-mich" data-i18n="nav.about">Über mich</a></li>
+      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       <li><a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a></li>
       <li>
         <div class="lang-switcher" role="group" aria-label="Choose language">
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="de">DE</button>
-          <button type="button" class="lang-btn" data-lang="fr">FR</button>
         </div>
       </li>
     </ul>
@@ -1452,7 +1468,7 @@
 
     <div class="hero-illustration">
       <div class="hero-img-wrap">
-        <img src="images/kg-hero.jpg.jpg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <img src="images/geburtstag.jpg" alt="Kindergeburtstag mit Atelier Glanz" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div class="placeholder" style="display:flex;">
           <!-- decorative crown + cake illustration as fallback -->
           <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1536,19 +1552,35 @@
       <h2 data-i18n-html="themen.h2.html">Welches Wunschthema<br /><em>wird es?</em></h2>
       <p data-i18n="themen.p">Lassen Sie sich inspirieren – oder bringen Sie ein ganz eigenes Thema mit.</p>
     </div>
-    <div class="themen-cloud">
-      <span class="theme-pill" data-i18n="theme.animals">Tierwelt</span>
-      <span class="theme-pill" data-i18n="theme.princess">Prinzessinnen</span>
-      <span class="theme-pill" data-i18n="theme.pirates">Piraten</span>
-      <span class="theme-pill" data-i18n="theme.rainbow">Regenbogen</span>
-      <span class="theme-pill" data-i18n="theme.jungle">Dschungel</span>
-      <span class="theme-pill" data-i18n="theme.space">Weltall</span>
-      <span class="theme-pill">Little Explorers</span>
-      <span class="theme-pill">Rainbow Atelier</span>
-      <span class="theme-pill">Mini Builders</span>
-      <span class="theme-pill">Disco &amp; Glow</span>
-      <span class="theme-pill">Science Light</span>
-      <span class="theme-pill">Calm Toddler Party</span>
+    <div class="th-grid">
+      <button type="button" class="th-card" data-theme="tierwelt" aria-pressed="false">
+        <img src="images/thema-tierwelt.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.animals">Tierwelt</strong><span data-i18n="th.tierwelt">Mit dem König der Tiere durch die Savanne.</span></span>
+      </button>
+      <button type="button" class="th-card" data-theme="prinzessinnen" aria-pressed="false">
+        <img src="images/thema-prinzessinnen.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.princess">Prinzessinnen</strong><span data-i18n="th.prinzessinnen">Schloss, Krone und ein königliches Fest.</span></span>
+      </button>
+      <button type="button" class="th-card" data-theme="piraten" aria-pressed="false">
+        <img src="images/thema-piraten.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.pirates">Piraten</strong><span data-i18n="th.piraten">Schatzkarte lesen und Segel setzen.</span></span>
+      </button>
+      <button type="button" class="th-card" data-theme="regenbogen" aria-pressed="false">
+        <img src="images/thema-regenbogen.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.rainbow">Regenbogen</strong><span data-i18n="th.regenbogen">Farben mischen, basteln, staunen.</span></span>
+      </button>
+      <button type="button" class="th-card" data-theme="dschungel" aria-pressed="false">
+        <img src="images/thema-dschungel.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.jungle">Dschungel</strong><span data-i18n="th.dschungel">Spuren suchen und Tiere entdecken.</span></span>
+      </button>
+      <button type="button" class="th-card" data-theme="weltall" aria-pressed="false">
+        <img src="images/thema-weltall.svg" alt="" width="400" height="300" />
+        <span class="th-body"><strong data-i18n="theme.space">Weltall</strong><span data-i18n="th.weltall">Countdown zur Reise zu den Planeten.</span></span>
+      </button>
+    </div>
+    <div class="th-bar">
+      <p aria-live="polite"><span id="th-empty" data-i18n="th.hint">Tippen Sie auf ein Thema. Wir übernehmen es in Ihre Anfrage.</span><span id="th-sel" hidden><span data-i18n="th.chosen">Ihr Thema:</span> <strong id="th-name"></strong></span></p>
+      <div><button type="button" class="btn btn-secondary" id="th-own" data-i18n="th.own">Anderes Wunschthema</button> <a class="btn btn-primary" id="th-next" href="#calculator" data-i18n="th.next" hidden>Weiter zum Paket</a></div>
     </div>
   </section>
 
@@ -1573,14 +1605,17 @@
             <th>
               <span class="compare-pkg-name">Silver</span>
               <span class="compare-pkg-tag" data-i18n="tag.silver">Party Plan</span>
+              <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 149</span>
             </th>
             <th>
               <span class="compare-pkg-name">Gold</span>
               <span class="compare-pkg-tag" data-i18n="tag.gold">Setup &amp; Play</span>
+              <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 690</span>
             </th>
             <th>
               <span class="compare-pkg-name">Diamond</span>
               <span class="compare-pkg-tag" data-i18n="tag.diamond">Full Party Care</span>
+              <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 1’290</span>
             </th>
           </tr>
         </thead>
@@ -1723,6 +1758,7 @@
           <div class="compare-card-head">
             <span class="compare-pkg-tag" data-i18n="tag.silver">Party Plan</span>
             <span class="compare-pkg-name">Silver</span>
+            <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 149</span>
           </div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.idealfor">Ideal für</span><span class="value" data-i18n="compare.row.idealfor.silver">Eltern, die selbst umsetzen möchten</span></div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.kids">Inklusive Kinder</span><span class="value" data-i18n="compare.row.kids.silver">Bis zu 12</span></div>
@@ -1738,6 +1774,7 @@
           <div class="compare-card-head">
             <span class="compare-pkg-tag" data-i18n="tag.gold">Setup &amp; Play</span>
             <span class="compare-pkg-name">Gold</span>
+            <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 690</span>
           </div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.idealfor">Ideal für</span><span class="value" data-i18n="compare.row.idealfor.gold">Eltern, die Unterstützung wünschen</span></div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.kids">Inklusive Kinder</span><span class="value" data-i18n="compare.row.kids.gold">Bis zu 10</span></div>
@@ -1754,6 +1791,7 @@
           <div class="compare-card-head">
             <span class="compare-pkg-tag" data-i18n="tag.diamond">Full Party Care</span>
             <span class="compare-pkg-name">Diamond</span>
+            <span class="compare-pkg-price"><small data-i18n="price.from">ab</small>CHF 1’290</span>
           </div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.idealfor">Ideal für</span><span class="value" data-i18n="compare.row.idealfor.diamond">Eltern, die alles aus einer Hand</span></div>
           <div class="compare-card-row"><span class="label" data-i18n="compare.row.kids">Inklusive Kinder</span><span class="value" data-i18n="compare.row.kids.diamond">Bis zu 12</span></div>
@@ -1854,13 +1892,13 @@
           <label data-i18n="calc.label.pkg">Paket</label>
           <div class="pkg-options" role="radiogroup" aria-label="Paket">
             <div class="pkg-option" data-pkg="silver" role="radio" aria-checked="false" tabindex="0">
-              Silver<small data-i18n="tag.silver">Party Plan</small>
+              Silver<small data-i18n="tag.silver">Party Plan</small><small class="pkg-price"><span data-i18n="price.from">ab</span> CHF 149</small>
             </div>
             <div class="pkg-option selected" data-pkg="gold" role="radio" aria-checked="true" tabindex="0">
-              Gold<small data-i18n="tag.gold">Setup &amp; Play</small>
+              Gold<small data-i18n="tag.gold">Setup &amp; Play</small><small class="pkg-price"><span data-i18n="price.from">ab</span> CHF 690</small>
             </div>
             <div class="pkg-option" data-pkg="diamond" role="radio" aria-checked="false" tabindex="0">
-              Diamond<small data-i18n="tag.diamond">Full Party Care</small>
+              Diamond<small data-i18n="tag.diamond">Full Party Care</small><small class="pkg-price"><span data-i18n="price.from">ab</span> CHF 1’290</small>
             </div>
           </div>
           <p class="pkg-idealfor" id="r-pkg-idealfor" aria-live="polite">Für Eltern, die eine schöne Feier möchten und vor Ort Unterstützung wünschen.</p>
@@ -2435,6 +2473,27 @@
     // initial setup
     applyAddonInclusionStates();
     calculate();
+
+    /* ───────── Themenwahl ───────── */
+    (function () {
+      const cards = [...document.querySelectorAll('.th-card')];
+      const field = $('#f-theme'), next = $('#th-next');
+      let filled = '';
+      const label = c => c.querySelector('strong').textContent;
+      function choose(card) {
+        cards.forEach(c => c.setAttribute('aria-pressed', c === card ? 'true' : 'false'));
+        // a clicked theme wins; deselecting only clears a value we filled in
+        if (card || field.value === filled) { filled = card ? label(card) : ''; field.value = filled; }
+        $('#th-sel').hidden = !card; $('#th-empty').hidden = !!card; next.hidden = !card;
+        $('#th-name').textContent = card ? label(card) : '';
+      }
+      cards.forEach(c => c.addEventListener('click', () => choose(c.getAttribute('aria-pressed') === 'true' ? null : c)));
+      $('#th-own').addEventListener('click', () => { choose(null); field.focus({ preventScroll: true }); field.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      document.addEventListener('vb:lang-change', () => { const c = cards.find(x => x.getAttribute('aria-pressed') === 'true'); if (c && field.value === filled) choose(c); });
+      const want = new URLSearchParams(location.search).get('thema');
+      const pre = cards.find(c => c.dataset.theme === want);
+      if (pre) choose(pre);
+    })();
 
     /* ───────── Form submission ───────── */
     const form = document.getElementById('anfrage-form');

@@ -9,7 +9,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Atelier Glanz — Eventorganisation" />
   <meta property="og:description" content="Familien- und Kinderanlässe mit Herz und Präzision. Zug · Luzern · Zürich." />
-  <meta property="og:image" content="https://atelier-glanz.ch/images/veronika.jpg" />
+  <meta property="og:image" content="https://atelier-glanz.ch/images/ostern.JPG" />
   <meta property="og:url" content="https://atelier-glanz.ch/" />
   <meta property="og:type" content="website" />
 
@@ -1414,6 +1414,80 @@
       .btn-row { flex-direction: column; }
       .btn { text-align: center; justify-content: center; }
     }
+
+    /* ─── Angebot / Programm / Tierwelt-Referenz ──────────────────── */
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+    .hero-ctas .hero-cta { margin-top: 0; }
+    @media (max-width: 560px) { .hero-ctas { gap: 0.75rem; } .hero-ctas .hero-cta { padding-left: 1.25rem; padding-right: 1.25rem; } }
+    #angebot { background: var(--cream); padding: 7rem 8vw; }
+    #programm { background: var(--white); padding: 7rem 8vw; }
+    .of-img { width: 100%; height: 420px; object-fit: cover; }
+    .of-list { list-style: none; margin: 0 0 2rem; }
+    .of-list li { padding: 0.55rem 0; border-top: 1px solid rgba(28,28,40,0.1); }
+    .weitere-card-body .btn { align-self: flex-start; margin-top: auto; }
+    .pr-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
+    .pr-item { border-top: 1px solid var(--gold); padding-top: 1.25rem; }
+    .pr-item h3 { font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .pr-item p { color: #6a665f; }
+    .pr-more { text-align: center; margin-top: 3rem; }
+    .pr-more a { border-bottom: 1px solid var(--gold); padding-bottom: 0.25rem; }
+    .tw-ref { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; background: var(--charcoal); color: rgba(255,255,255,0.8); padding: 3.5rem; margin-top: 2.5rem; }
+    .tw-ref h3 { color: var(--white); font-size: 2.2rem; margin: 0.25rem 0 1rem; }
+    .tw-ref .weitere-tag { color: var(--gold); }
+    .tw-quotes { display: grid; gap: 2rem; align-content: center; }
+    .tw-quotes p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; line-height: 1.35; color: var(--white); }
+    .tw-quotes p::before { content: '«'; } .tw-quotes p::after { content: '»'; }
+    .tw-quotes cite { font-style: normal; font-size: 0.85rem; color: var(--gold-lt); }
+    @media (max-width: 900px) {
+      #angebot, #programm { padding: 4.5rem 6vw; }
+      .pr-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .tw-ref { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+      .of-img { height: 320px; }
+    }
+
+    /* ─── Kundenstimmen ─── */
+    .rv-head { font-size: 2rem; margin: 4rem 0 1.5rem; }
+    .rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .rv { background: var(--cream); border: 1px solid #e6e1d6; padding: 2rem 1.75rem; display: flex; flex-direction: column; }
+    .rv-stars { color: #a98a4a; letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+    .rv blockquote { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.3rem; line-height: 1.4; color: var(--charcoal); margin-bottom: 1.5rem; }
+    .rv blockquote::before { content: '«'; } .rv blockquote::after { content: '»'; }
+    .rv figcaption { margin-top: auto; font-size: 0.85rem; color: #6a665f; line-height: 1.5; }
+    .rv figcaption strong { display: block; font-weight: 500; color: var(--charcoal); }
+    @media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr; } }
+
+    /* ─── Porträt im Hero ─── */
+    .hero-img-col { display: flex; align-items: center; justify-content: center; overflow: visible; }
+    .hero-img-col::after { display: none; }
+    .hero-img-col img { position: static; width: 300px; height: 300px; border-radius: 50%; object-position: center; box-shadow: 0 0 0 10px var(--charcoal), 0 0 0 11px var(--gold); }
+    .ueber-grid { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .tw-ref { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero-img-col { position: relative; inset: auto; order: -1; padding: 8rem 6vw 0; justify-content: flex-start; }
+      .hero-img-col img { width: 150px; height: 150px; margin-left: 11px; }
+      .hero-text-col { min-height: 0; padding: 2.5rem 6vw 7rem; justify-content: flex-start; }
+      .ueber-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Fotogalerie ─── */
+    .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .ph > div { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; }
+    .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transition: transform 0.6s ease; }
+    .ph:hover img { transform: scale(1.03); }
+    .ph figcaption { padding-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: #6a665f; }
+    .ph figcaption strong { display: block; font-weight: 500; color: var(--charcoal); }
+    @media (max-width: 900px) { .ph-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0.9rem; } .ph:last-child:nth-child(odd) { grid-column: 1 / -1; } .ph:last-child:nth-child(odd) > div { aspect-ratio: 4 / 3; } }
+    .geburtstag-card { display: flex; flex-direction: column; }
+    .geburtstag-features { margin-bottom: 2rem; }
+
+    .th-home { margin-top: 5rem; }
+    .th-home h3 { font-size: 2rem; }
+    .th-home > p { color: #6a665f; margin-bottom: 1.5rem; }
+    .th-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+    .th-row a { display: block; text-align: center; }
+    .th-row img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: .6rem; transition: transform .25s; }
+    .th-row a:hover img { transform: translateY(-3px); }
+    @media (max-width: 900px) { .th-row { grid-template-columns: repeat(3, 1fr); gap: 1rem .75rem; } .th-home { margin-top: 3rem; } }
   </style>
 </head>
 <body>
@@ -1425,10 +1499,10 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links">
-      <li><a href="index.html#ueber-mich" data-i18n="nav.about">Über mich</a></li>
+      <li><a href="firmen.html" data-i18n="nav.firms">Für Firmen</a></li>
       <li class="nav-has-dropdown">
         <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          <span data-i18n="nav.services">Angebote</span>
+          <span data-i18n="nav.families">Für Familien</span>
           <svg class="nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-dropdown" role="menu">
@@ -1437,14 +1511,14 @@
           <li><a href="vorlagen.html" data-i18n="nav.vorlagen">Vorlagen</a></li>
         </ul>
       </li>
-      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       <li><a href="index.html#referenzen" data-i18n="nav.refs">Referenzen</a></li>
+      <li><a href="index.html#ueber-mich" data-i18n="nav.about">Über mich</a></li>
+      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       <li><a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a></li>
       <li>
         <div class="lang-switcher" role="group" aria-label="Choose language">
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="de">DE</button>
-          <button type="button" class="lang-btn" data-lang="fr">FR</button>
         </div>
       </li>
     </ul>
@@ -1453,16 +1527,16 @@
   <!-- ─── Hero ───────────────────────────────────────────────────── -->
   <section id="hero">
     <div class="hero-text-col">
-      <p class="hero-eyebrow" data-i18n="home.hero.eyebrow">Eventorganisation · Zug · Luzern · Zürich</p>
+      <p class="hero-eyebrow" data-i18n="h2.hero.eyebrow">Kinder- &amp; Familienevents · Zug · Luzern · Zürich</p>
       <h1 class="hero-name serif">Atelier<br /><em>Glanz</em></h1>
       <p class="hero-subname">by Veronika Bobuska</p>
       <div class="hero-rule"></div>
-      <p class="hero-tagline" data-i18n="home.hero.tagline">Eventorganisation mit Herz und Präzision</p>
-      <a class="hero-cta" href="#ueber-mich" data-i18n="home.hero.cta">Mehr erfahren</a>
+      <p class="hero-tagline" data-i18n="h2.hero.tagline">Kinderprogramme, Familienfeste und Geburtstage – für Firmen und Familien</p>
+      <div class="hero-ctas"><a class="hero-cta" data-i18n="nav.firms" href="firmen.html">Für Firmen</a><a class="hero-cta" data-i18n="nav.families" href="#kindergeburtstag">Für Familien</a></div>
     </div>
 
     <div class="hero-img-col">
-      <img src="images/veronika.jpg" alt="Veronika Bobuska" />
+      <img src="images/veronika-portrait.jpg" alt="Veronika Bobuska" width="271" height="271" />
     </div>
 
     <div class="hero-deco-line">
@@ -1471,78 +1545,52 @@
     </div>
   </section>
 
-  <!-- ─── Über mich ──────────────────────────────────────────────── -->
-  <section id="ueber-mich">
-    <div class="ueber-grid">
-      <div class="ueber-left">
-        <span class="section-label reveal" data-i18n="home.about.label">Über mich</span>
-        <h2 class="reveal reveal-delay-1" data-i18n-html="home.about.h2.html">Mit Leidenschaft<br /><em>für besondere Momente</em></h2>
-        <p class="reveal reveal-delay-2" data-i18n-html="home.about.p1.html">
-          Ich lebe mit meiner Familie in <strong>Hünenberg</strong> und organisiere seit mehreren Jahren mit viel Herz und
-          Organisationstalent <strong>Familien- und Kinderanlässe</strong>. Mein Ziel: Kindern schöne und kreative
-          Erlebnisse ermöglichen und gleichzeitig Familien aus der Umgebung zusammenbringen.
-        </p>
-        <p class="reveal reveal-delay-2" data-i18n-html="home.about.p2.html">
-          Ich liebe es, Anlässe zu gestalten, bei denen Kinder spielen, entdecken und lachen können –
-          und Eltern Raum für Begegnung und Austausch haben.
-        </p>
-        <div class="values-row reveal reveal-delay-3">
-          <div class="value-item">
-            <div class="value-dot"></div>
-            <span data-i18n="home.about.value1">Mehrere Jahre Erfahrung</span>
-          </div>
-          <div class="value-item">
-            <div class="value-dot"></div>
-            <span data-i18n="home.about.value2">Familien- &amp; Kinderanlässe</span>
-          </div>
-          <div class="value-item">
-            <div class="value-dot"></div>
-            <span data-i18n="home.about.value3">Region Zentralschweiz</span>
-          </div>
+  <!-- ─── Angebot: Firmen & Familien ─────────────────────────────── -->
+  <section id="angebot">
+    <div class="weitere-head">
+      <span class="section-label reveal" data-i18n="of.label">Unser Angebot</span>
+      <h2 class="reveal reveal-delay-1" data-i18n-html="of.h.html">Für wen dürfen wir<br /><em>ein Fest gestalten?</em></h2>
+    </div>
+    <div class="weitere-grid">
+      <article class="weitere-card reveal">
+        <img class="of-img" src="images/tierwelt-willkommen.jpg" alt="Willkommenstafel am Tierwelt-Erlebnis" style="object-position:center 10%" />
+        <div class="weitere-card-body">
+          <p class="weitere-tag" data-i18n="of.f.tag">Für Firmen</p>
+          <h3 data-i18n="of.f.h">Familienanlässe für Kundschaft und Team</h3>
+          <p data-i18n="of.f.p">Kinderprogramm, Themenwelt oder ganzes Familienfest – wir planen, dekorieren und führen durch.</p>
+          <ul class="of-list"><li data-i18n="of.f.l1">Frühlings- &amp; Sommerfeste</li><li data-i18n="of.f.l2">Family Days für Mitarbeitende</li><li data-i18n="of.f.l3">Firmenjubiläum &amp; Tag der offenen Tür</li></ul>
+          <a class="btn btn-gold-light" data-i18n="of.f.cta" href="firmen.html">Angebot für Firmen</a>
         </div>
-      </div>
-
-      <div class="ueber-right reveal reveal-delay-2">
-        <div class="portrait-wrap">
-          <img class="portrait-img" src="images/veronika.jpg" alt="Veronika Bobuska" />
-          <div class="portrait-accent"></div>
+      </article>
+      <article class="weitere-card reveal">
+        <img class="of-img" src="images/geburtstag.jpg" alt="Kindergeburtstag mit Atelier Glanz" style="object-position:center 25%" />
+        <div class="weitere-card-body">
+          <p class="weitere-tag" data-i18n="of.p.tag">Für Familien</p>
+          <h3 data-i18n="of.p.h">Geburtstage und Feste, die Sie mitgeniessen</h3>
+          <p data-i18n="of.p.p">Von der Idee bis zur betreuten Feier – zu Hause, im Garten oder an Ihrer Wunschlocation.</p>
+          <ul class="of-list"><li data-i18n="of.p.l1">Kindergeburtstage nach Wunschthema</li><li data-i18n="of.p.l2">Taufen, Hochzeiten &amp; runde Geburtstage</li><li data-i18n="of.p.l3">Vorlagen zum Selber-Feiern</li></ul>
+          <a class="btn btn-gold-light" data-i18n="of.p.cta" href="kindergeburtstag.html">Angebot für Familien</a>
         </div>
-        <p class="portrait-caption" data-i18n="home.about.caption">Veronika Bobuska · Hünenberg</p>
-      </div>
+      </article>
     </div>
   </section>
 
-  <!-- ─── Referenzen & Eindrücke ─────────────────────────────────── -->
-  <section id="referenzen">
-    <div class="referenzen-header">
-      <div>
-        <span class="section-label reveal" data-i18n="home.refs.label">Referenzen &amp; Eindrücke</span>
-        <h2 class="reveal reveal-delay-1" data-i18n-html="home.refs.h2.html">Anlässe, die<br /><em>in Erinnerung bleiben</em></h2>
-      </div>
-      <p class="reveal reveal-delay-2" data-i18n="home.refs.p">
-        Jeder Anlass ist eine Einladung zum Staunen, Lachen und Entdecken.
-        Mit Liebe zum Detail und einem Gespür für unvergessliche Augenblicke
-        entstehen Erlebnisse, über die Kinder noch lange sprechen.
-      </p>
+  <!-- ─── Programm ───────────────────────────────────────────────── -->
+  <section id="programm">
+    <div class="weitere-head">
+      <span class="section-label reveal" data-i18n="pr.label">Unser Programm</span>
+      <h2 class="reveal reveal-delay-1" data-i18n-html="pr.h.html">Was wir für Kinder<br /><em>mitbringen</em></h2>
+      <p class="reveal reveal-delay-2" data-i18n="pr.p">Einzeln buchbar oder frei kombinierbar – drinnen und draussen.</p>
     </div>
-
-    <div class="gallery-duo">
-      <div class="gallery-item reveal">
-        <img src="images/halloween.JPG" alt="Halloween-Anlass 2024" />
-        <div class="gallery-overlay">
-          <p class="gallery-caption" data-i18n="home.refs.halloween">Halloween-Anlass</p>
-          <p class="gallery-caption-sub">2024</p>
-        </div>
-      </div>
-
-      <div class="gallery-item reveal reveal-delay-2">
-        <img src="images/ostern.JPG" alt="Oster-Anlass 2025" />
-        <div class="gallery-overlay">
-          <p class="gallery-caption" data-i18n="home.refs.ostern">Oster-Anlass</p>
-          <p class="gallery-caption-sub">2025</p>
-        </div>
-      </div>
+    <div class="pr-grid">
+      <div class="pr-item reveal"><h3 data-i18n="pr.1h">Themen-Erlebniswelt</h3><p data-i18n="pr.1p">Tierwelt, Piraten, Weltall oder Prinzessinnen: eine Geschichte mit Stationen und Dekoration.</p></div>
+      <div class="pr-item reveal"><h3 data-i18n="pr.2h">Kinderschminken &amp; Glitzer-Tattoos</h3><p data-i18n="pr.2p">Tiere, Helden und Fantasiefiguren – jedes Kind sucht sich sein Motiv aus.</p></div>
+      <div class="pr-item reveal"><h3 data-i18n="pr.3h">Kreativ- &amp; Bastelstation</h3><p data-i18n="pr.3p">Passend zum Anlass – und jedes Kind nimmt sein Werk mit nach Hause.</p></div>
+      <div class="pr-item reveal"><h3 data-i18n="pr.4h">Schatzsuche &amp; Outdoor-Spiele</h3><p data-i18n="pr.4p">Karten, Hinweise und eine kleine Belohnung am Ziel.</p></div>
+      <div class="pr-item reveal"><h3 data-i18n="pr.5h">Spiel- &amp; Sensorikecke</h3><p data-i18n="pr.5p">Ein ruhiger, liebevoll gestalteter Ort auch für die Kleinsten.</p></div>
+      <div class="pr-item reveal"><h3 data-i18n="pr.6h">Dekoration</h3><p data-i18n="pr.6p">Vom Geburtstagstisch bis zur Fotoecke in Ihren Firmenfarben.</p></div>
     </div>
+    <p class="pr-more"><a class="geburtstag-link" data-i18n="pr.more" href="kinderprogramm.html#programm">Alle Programm-Module ansehen →</a></p>
   </section>
 
   <!-- ─── Kindergeburtstag ───────────────────────────────────────── -->
@@ -1576,6 +1624,7 @@
           <li data-i18n="pkg.silver.feat3">Spiel-, Deko- und Materialideen</li>
           <li data-i18n="pkg.silver.feat4">Einkaufs- und Materialliste</li>
         </ul>
+        <p class="geburtstag-price"><span class="geburtstag-price-prefix" data-i18n="price.from">ab</span><span class="geburtstag-price-currency">CHF</span><span class="geburtstag-price-value">149</span></p>
       </div>
 
       <!-- Gold (featured) -->
@@ -1592,6 +1641,7 @@
           <li data-i18n="pkg.gold.feat4">1 Sensorik- oder Spielstation</li>
           <li data-i18n="pkg.gold.feat5">Persönliche Betreuung vor Ort</li>
         </ul>
+        <p class="geburtstag-price"><span class="geburtstag-price-prefix" data-i18n="price.from">ab</span><span class="geburtstag-price-currency">CHF</span><span class="geburtstag-price-value">690</span></p>
       </div>
 
       <!-- Diamond -->
@@ -1609,12 +1659,26 @@
           <li data-i18n="pkg.diamond.feat5">Food &amp; Drink Handling, Kuchenkoordination</li>
           <li data-i18n="pkg.diamond.feat6">Basis-Aufräumen nach der Feier</li>
         </ul>
+        <p class="geburtstag-price"><span class="geburtstag-price-prefix" data-i18n="price.from">ab</span><span class="geburtstag-price-currency">CHF</span><span class="geburtstag-price-value">1’290</span></p>
       </div>
     </div>
 
     <div class="geburtstag-cta-row reveal reveal-delay-3">
       <a class="btn btn-gold-light" href="kindergeburtstag.html#calculator" data-i18n="home.kg.cta.calc">Wunschfeier konfigurieren →</a>
       <a class="btn btn-outline-dark" href="kindergeburtstag.html#anfrage" data-i18n="home.kg.cta.contact">Unverbindlich anfragen →</a>
+    </div>
+
+    <div class="th-home">
+      <h3 data-i18n="th.home">Themen zur Auswahl</h3>
+      <p data-i18n="th.homep">Wählen Sie ein Thema oder bringen Sie Ihr eigenes mit.</p>
+      <div class="th-row">
+        <a href="kindergeburtstag.html?thema=tierwelt#themen"><img src="images/thema-tierwelt.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.animals">Tierwelt</span></a>
+        <a href="kindergeburtstag.html?thema=prinzessinnen#themen"><img src="images/thema-prinzessinnen.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.princess">Prinzessinnen</span></a>
+        <a href="kindergeburtstag.html?thema=piraten#themen"><img src="images/thema-piraten.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.pirates">Piraten</span></a>
+        <a href="kindergeburtstag.html?thema=regenbogen#themen"><img src="images/thema-regenbogen.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.rainbow">Regenbogen</span></a>
+        <a href="kindergeburtstag.html?thema=dschungel#themen"><img src="images/thema-dschungel.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.jungle">Dschungel</span></a>
+        <a href="kindergeburtstag.html?thema=weltall#themen"><img src="images/thema-weltall.svg" alt="" width="400" height="300" loading="lazy" /><span data-i18n="theme.space">Weltall</span></a>
+      </div>
     </div>
 
     <div class="geburtstag-details-cta reveal reveal-delay-3">
@@ -1627,91 +1691,79 @@
     </div>
   </section>
 
-  <!-- ─── More Offerings (Kinderprogramm + Vorlagen) ─────────────── -->
-  <section id="weitere-angebote">
-    <div class="weitere-head">
-      <span class="section-label reveal" data-i18n="home.more.label">Weitere Angebote</span>
-      <h2 class="reveal reveal-delay-1" data-i18n-html="home.more.h2.html">Auch wenn es kein<br /><em>Kindergeburtstag ist</em></h2>
-      <p class="reveal reveal-delay-2" data-i18n="home.more.p">
-        Wir gestalten auch das Programm für Kinder an Ihren Anlässen — oder liefern Ihnen
-        Vorlagen, damit Sie selbst eine wunderschöne Feier zaubern können.
+  <!-- ─── Referenzen & Eindrücke ─────────────────────────────────── -->
+  <section id="referenzen">
+    <div class="referenzen-header">
+      <div>
+        <span class="section-label reveal" data-i18n="home.refs.label">Referenzen &amp; Eindrücke</span>
+        <h2 class="reveal reveal-delay-1" data-i18n-html="home.refs.h2.html">Anlässe, die<br /><em>in Erinnerung bleiben</em></h2>
+      </div>
+      <p class="reveal reveal-delay-2" data-i18n="home.refs.p">
+        Jeder Anlass ist eine Einladung zum Staunen, Lachen und Entdecken.
+        Mit Liebe zum Detail und einem Gespür für unvergessliche Augenblicke
+        entstehen Erlebnisse, über die Kinder noch lange sprechen.
       </p>
     </div>
 
-    <div class="weitere-grid">
-      <a class="weitere-card reveal reveal-delay-1" href="kinderprogramm.html">
-        <div class="weitere-card-visual visual-kp">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="20" cy="20" r="9" fill="currentColor" fill-opacity="0.16"/>
-            <circle cx="44" cy="20" r="9" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M8 50 Q8 36 20 36 Q32 36 32 50 Z" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M32 50 Q32 36 44 36 Q56 36 56 50 Z" fill="currentColor" fill-opacity="0.16"/>
-          </svg>
-        </div>
-        <div class="weitere-card-body">
-          <p class="weitere-tag" data-i18n="home.more.kp.tag">Hochzeiten · Firmenevents · Festivals</p>
-          <h3 data-i18n="home.more.kp.title">Kinderprogramm für Ihre Anlässe</h3>
-          <p data-i18n="home.more.kp.desc">Damit die kleinen Gäste glücklich sind und Sie sich auf Ihre grossen Gäste konzentrieren können. Spielecken, Bastelstationen und liebevolle Betreuung.</p>
-          <span class="weitere-cta" data-i18n="home.more.kp.cta">Programm ansehen →</span>
-        </div>
-      </a>
+    <div class="ph-grid">
+      <figure class="ph"><div><img src="images/tierwelt-willkommen.jpg" alt="Willkommenstafel mit Löwenballons" loading="lazy" /></div><figcaption><strong data-i18n="ph.tierwelt-willkommen">Willkommen zur Tierwelt</strong><span data-i18n="ph.s.Tier">Tierwelt 2026</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/tierwelt-entdecken.jpg" alt="Kind entdeckt farbigen Sand in einer Sensorikwanne" loading="lazy" /></div><figcaption><strong data-i18n="ph.tierwelt-entdecken">Sensorikstation</strong><span data-i18n="ph.s.Tier">Tierwelt 2026</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/tierwelt-parcours.jpg" alt="Bunter Balancier-Parcours auf der Festwiese" loading="lazy" /></div><figcaption><strong data-i18n="ph.tierwelt-parcours">Balancier-Parcours</strong><span data-i18n="ph.s.Tier">Tierwelt 2026</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/ostern-hase.jpg" alt="Veronika als Hase vor einer Kindergruppe" loading="lazy" /></div><figcaption><strong data-i18n="ph.ostern-hase">Geschichte mit dem Osterhasen</strong><span data-i18n="ph.s.Oste">Ostern 2025</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/ostern-kinder.jpg" alt="Kinder mit Hasenohren von hinten" loading="lazy" /></div><figcaption><strong data-i18n="ph.ostern-kinder">Unterwegs zur Ostersuche</strong><span data-i18n="ph.s.Oste">Ostern 2025</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/geburtstag.jpg" alt="Veronika spielt mit Kindern im Garten" loading="lazy" /></div><figcaption><strong data-i18n="ph.geburtstag">Kindergeburtstag im Garten</strong><span data-i18n="ph.s.Kind">Kindergeburtstag</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/halloween-wald.jpg" alt="Kinder sitzen im Wald bei Laternenlicht" loading="lazy" /></div><figcaption><strong data-i18n="ph.halloween-wald">Laternenweg im Wald</strong><span data-i18n="ph.s.Hall">Halloween 2024</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/halloween-buffet.jpg" alt="Dekoriertes Halloween-Buffet" loading="lazy" /></div><figcaption><strong data-i18n="ph.halloween-buffet">Gruselbuffet</strong><span data-i18n="ph.s.Hall">Halloween 2024</span></figcaption></figure>
+      <figure class="ph"><div><img src="images/halloween-licht.jpg" alt="Gebasteltes Mumienlicht im Laub" loading="lazy" /></div><figcaption><strong data-i18n="ph.halloween-licht">Gebastelte Lichter</strong><span data-i18n="ph.s.Hall">Halloween 2024</span></figcaption></figure>
+    </div>
 
-      <a class="weitere-card reveal reveal-delay-2" href="vorlagen.html">
-        <div class="weitere-card-visual visual-vl">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="12" y="10" width="34" height="46" rx="2" fill="currentColor" fill-opacity="0.16"/>
-            <rect x="18" y="6" width="34" height="46" rx="2" fill="currentColor" fill-opacity="0.10"/>
-            <line x1="22" y1="18" x2="42" y2="18"/>
-            <line x1="22" y1="26" x2="42" y2="26"/>
-            <line x1="22" y1="34" x2="36" y2="34"/>
-          </svg>
-        </div>
-        <div class="weitere-card-body">
-          <p class="weitere-tag" data-i18n="home.more.vl.tag">DIY · sofort zum Download</p>
-          <h3 data-i18n="home.more.vl.title">Vorlagen &amp; Bundles zum Selber-Feiern</h3>
-          <p data-i18n="home.more.vl.desc">Sie organisieren selbst, wir liefern die Magie. Themenpakete, Einladungs-Designs, Spiele und Einkaufslisten — als digitale Bundles ab CHF 19.</p>
-          <span class="weitere-cta" data-i18n="home.more.vl.cta">Vorlagen entdecken →</span>
-        </div>
-      </a>
+    <div class="tw-ref reveal">
+      <div>
+        <p class="weitere-tag" data-i18n="rf.tw.sub">40 Familien, über 100 Teilnehmende</p>
+        <h3 data-i18n="rf.tw.h">Tierwelt-Erlebnis Hünenberg 2026</h3>
+        <p data-i18n="rf.tw.p">Eine Erlebniswelt mit Geschichte, Spielstationen und dem König der Tiere – mit den lokalen Partnern Landi Sins und Café Maihölzli.</p>
+      </div>
+    </div>
+    <h3 class="rv-head" data-i18n="rv.label">Das sagen Familien</h3>
+    <div class="rv-grid">
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.1">Alles ist liebevoll vorbereitet und sehr kreativ gestaltet. Man merkt, wie viel Herzblut dahintersteckt. Sehr empfehlenswert – wir kommen gerne wieder!</blockquote><figcaption><strong>Andrea Amagwerd</strong><span data-i18n="rv.sg">Google-Bewertung</span></figcaption></figure>
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.2">Die Kinder hatten riesigen Spass, und die Organisation war von Anfang bis Ende hervorragend. Das Preis-Leistungs-Verhältnis ist wirklich top.</blockquote><figcaption><strong>Ivana Milosevic</strong><span data-i18n="rv.sg">Google-Bewertung</span></figcaption></figure>
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.3">Veronika ist eine einfühlsame Eventplanerin, die Kinder begeistern kann. Sie ist voller Energie und sehr freundlich. Meine Kinder haben ihre Veranstaltung sehr genossen!</blockquote><figcaption><strong>D H</strong><span data-i18n="rv.sg">Google-Bewertung</span></figcaption></figure>
+<figure class="rv"><span class="rv-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote data-i18n="rv.4">Wir haben bereits mehrere Veranstaltungen von Veronika besucht und sind jedes Mal begeistert nach Hause gegangen. Alles war perfekt organisiert, durchdacht und auf die Kinder abgestimmt.</blockquote><figcaption><strong>Marketa Vlasata</strong><span data-i18n="rv.s4">Google-Bewertung, aus dem Tschechischen übersetzt</span></figcaption></figure>
+<figure class="rv"><blockquote data-i18n="rv.5">Es war ein superschöner Anlass heute Nachmittag! Ihr habt das sehr gut organisiert und so liebevoll gemacht.</blockquote><figcaption><strong>Sarah</strong><span data-i18n="rv.st">Mutter, Tierwelt-Erlebnis</span></figcaption></figure>
+<figure class="rv"><blockquote data-i18n="rv.6">Die Spiele waren dem Alter der Kinder angepasst, egal ob 2 Jahre oder 5 Jahre. Super Sache, hoffe du machst es wieder einmal!</blockquote><figcaption><strong>Ramona</strong><span data-i18n="rv.sr">Tierwelt-Erlebnis</span></figcaption></figure>
     </div>
   </section>
 
-  <!-- ─── Aktueller Anlass ───────────────────────────────────────── -->
-  <section id="anlass">
-    <div class="anlass-inner">
-      <span class="section-label reveal" data-i18n="home.event.label">Aktueller Anlass</span>
-      <h2 class="reveal reveal-delay-1" data-i18n-html="home.event.h2.html">Tierwelt<br /><em>Familien Spielnachmittag</em></h2>
-
-      <div class="anlass-meta reveal reveal-delay-2">
-        <div class="anlass-meta-item">
-          <span class="dot"></span>
-          <span data-i18n="home.event.date">31. Mai 2026</span>
+  <!-- ─── Über mich ──────────────────────────────────────────────── -->
+  <section id="ueber-mich">
+    <div class="ueber-grid">
+      <div class="ueber-left">
+        <span class="section-label reveal" data-i18n="home.about.label">Über mich</span>
+        <h2 class="reveal reveal-delay-1" data-i18n-html="home.about.h2.html">Mit Leidenschaft<br /><em>für besondere Momente</em></h2>
+        <p class="reveal reveal-delay-2" data-i18n-html="home.about.p1.html">
+          Ich lebe mit meiner Familie in <strong>Hünenberg</strong> und organisiere seit mehreren Jahren mit viel Herz und
+          Organisationstalent <strong>Familien- und Kinderanlässe</strong>. Mein Ziel: Kindern schöne und kreative
+          Erlebnisse ermöglichen und gleichzeitig Familien aus der Umgebung zusammenbringen.
+        </p>
+        <p class="reveal reveal-delay-2" data-i18n-html="home.about.p2.html">
+          Ich liebe es, Anlässe zu gestalten, bei denen Kinder spielen, entdecken und lachen können –
+          und Eltern Raum für Begegnung und Austausch haben.
+        </p>
+        <div class="values-row reveal reveal-delay-3">
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <span data-i18n="home.about.value1">Mehrere Jahre Erfahrung</span>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <span data-i18n="home.about.value2">Familien- &amp; Kinderanlässe</span>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <span data-i18n="home.about.value3">Region Zentralschweiz</span>
+          </div>
         </div>
-        <div class="anlass-meta-item">
-          <span class="dot"></span>
-          <span data-i18n="home.event.time">14:00 – 17:00 Uhr</span>
-        </div>
-        <div class="anlass-meta-item">
-          <span class="dot"></span>
-          <span data-i18n="home.event.place">Festwiese Maihölzli, Hünenberg</span>
-        </div>
-      </div>
-
-      <div class="anlass-rule reveal reveal-delay-2"></div>
-
-      <p class="anlass-teaser reveal reveal-delay-3" data-i18n="home.event.teaser">
-        Ein Nachmittag voller Abenteuer, Spielstationen und tierischer Begegnungen –
-        gemeinsam mit dem König der Tiere auf eine Reise durch die Tierwelt,
-        mit einer kleinen Belohnung am Ende für alle tapferen Entdecker.
-      </p>
-
-      <div class="btn-row reveal reveal-delay-4">
-        <a class="btn btn-gold" href="https://i-bobusky.github.io/tierwelt/" target="_blank" rel="noopener" data-i18n="home.event.cta1">
-          Mehr erfahren →
-        </a>
-        <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSf3Y4YO3nBZqt5NnRoRAzHLiLCD6EKWa1GRbqSk9khlZH9h7Q/viewform" target="_blank" rel="noopener" data-i18n="home.event.cta2">
-          Jetzt anmelden →
-        </a>
       </div>
     </div>
   </section>
